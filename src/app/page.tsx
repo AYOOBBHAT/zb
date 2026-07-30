@@ -94,9 +94,7 @@ export default function Home() {
         <div className="wrap">
           <div>
             <span className="eyebrow">Handwara · Jammu &amp; Kashmir</span>
-            <h1>
-              Your books, <em>audited and attested</em> — without the runaround.
-            </h1>
+            <h1>Financial clarity for every stage of your journey.</h1>
             <p className="lede">
               Zahoor Bhat &amp; Associates is a Handwara-based chartered accountancy practice
               handling audit &amp; assurance, income tax, GST and financial advisory for
