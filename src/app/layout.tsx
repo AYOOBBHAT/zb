@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import Script from "next/script";
+import Motion from "@/components/Motion";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -34,8 +36,16 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${fraunces.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body>
+        {/* Flags JS as available before paint so scroll-reveal content never flashes. */}
+        <Script id="motion-flag" strategy="beforeInteractive">
+          {`document.documentElement.classList.add("js")`}
+        </Script>
+        <Motion />
+        {children}
+      </body>
     </html>
   );
 }
